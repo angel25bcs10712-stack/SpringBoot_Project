@@ -1,0 +1,152 @@
+{
+  "info": {
+    "name": "Lab 03 Home Repair Service Hub",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create profile",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{baseUrl}}/api/profiles",
+        "body": {"mode": "raw", "raw": "{\"customerName\":\"Alex Smith\",\"email\":\"alex@example.com\",\"serviceArea\":\"North residential district\",\"tags\":[\"plumbing\"]}"}
+      }
+    },
+    {
+      "name": "Duplicate email profile (409)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{baseUrl}}/api/profiles",
+        "body": {"mode": "raw", "raw": "{\"customerName\":\"Alex Duplicate\",\"email\":\"ALEX@example.com\",\"serviceArea\":\"East residential district\",\"tags\":[]}"}
+      }
+    },
+    {
+      "name": "Get profile by ID",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/profiles/1"}
+    },
+    {
+      "name": "Paginated profiles",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/profiles?page=0&size=10"}
+    },
+    {
+      "name": "Search profiles by tag",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/profiles/search?tag=plumbing&page=0&size=10"}
+    },
+    {
+      "name": "Out-of-range profiles page",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/profiles?page=99&size=10"}
+    },
+    {
+      "name": "Replace profile",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{baseUrl}}/api/profiles/1",
+        "body": {"mode": "raw", "raw": "{\"customerName\":\"Alex Updated\",\"email\":\"alex@example.com\",\"serviceArea\":\"Central residential district\",\"tags\":[\"plumbing\",\"hvac\"]}"}
+      }
+    },
+    {
+      "name": "Patch profile empty no-op",
+      "request": {
+        "method": "PATCH",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{baseUrl}}/api/profiles/1",
+        "body": {"mode": "raw", "raw": "{}"}
+      }
+    },
+    {
+      "name": "Patch profile clear tags",
+      "request": {
+        "method": "PATCH",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{baseUrl}}/api/profiles/1",
+        "body": {"mode": "raw", "raw": "{\"tags\":[]}"}
+      }
+    },
+    {
+      "name": "Patch profile explicit null (400)",
+      "request": {
+        "method": "PATCH",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{baseUrl}}/api/profiles/1",
+        "body": {"mode": "raw", "raw": "{\"customerName\":null}"}
+      }
+    },
+    {
+      "name": "Invalid profile (400)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{baseUrl}}/api/profiles",
+        "body": {"mode": "raw", "raw": "{\"customerName\":\"  a  \",\"email\":\"bad\",\"serviceArea\":\"  x  \",\"tags\":[\"   \"]}"}
+      }
+    },
+    {
+      "name": "Create listing",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{baseUrl}}/api/listings",
+        "body": {"mode": "raw", "raw": "{\"title\":\"Fix kitchen pipe\",\"problemDescription\":\"Kitchen sink pipe is leaking under cabinet\",\"tags\":[\"plumbing\"],\"ownerId\":1}"}
+      }
+    },
+    {
+      "name": "Get listing by ID",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/listings/1"}
+    },
+    {
+      "name": "Paginated listings",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/listings?page=0&size=10"}
+    },
+    {
+      "name": "Search listings by tag",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/listings/search?tag=plumbing&page=0&size=10"}
+    },
+    {
+      "name": "Listings by owner",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/listings/by-owner/1?page=0&size=10"}
+    },
+    {
+      "name": "Listings by missing owner (404)",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/listings/by-owner/9999?page=0&size=10"}
+    },
+    {
+      "name": "Replace listing",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{baseUrl}}/api/listings/1",
+        "body": {"mode": "raw", "raw": "{\"title\":\"Replace kitchen pipe\",\"problemDescription\":\"Kitchen sink drain pipe needs full replacement\",\"tags\":[\"plumbing\"],\"ownerId\":1}"}
+      }
+    },
+    {
+      "name": "Patch listing empty no-op",
+      "request": {
+        "method": "PATCH",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{baseUrl}}/api/listings/1",
+        "body": {"mode": "raw", "raw": "{}"}
+      }
+    },
+    {
+      "name": "Invalid listing ID (400)",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/listings/0"}
+    },
+    {
+      "name": "Invalid paging (400)",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/profiles?page=-1&size=101"}
+    },
+    {
+      "name": "Malformed JSON (400)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "url": "{{baseUrl}}/api/profiles",
+        "body": {"mode": "raw", "raw": "{bad-json"}
+      }
+    }
+  ],
+  "variable": [{"key": "baseUrl", "value": "http://localhost:8080"}]
+}
